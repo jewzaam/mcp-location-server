@@ -15,6 +15,8 @@ A Model Context Protocol (MCP) server for geocoding, reverse geocoding, and elev
 
 ## Requirements
 
+See [REQUIREMENTS.md](REQUIREMENTS.md) for the full requirements.
+
 - Python 3.12+
 - [uv](https://docs.astral.sh/uv/) (recommended)
 

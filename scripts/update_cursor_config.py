@@ -55,7 +55,8 @@ def update_cursor_config(python_path, cwd_path):
             # Copy goes to the system temp dir, never next to the config
             fd, backup = tempfile.mkstemp(prefix="mcp.json.bad-", suffix=".json")
             os.close(fd)
-            shutil.copy2(config_file, backup)
+            # copyfile, not copy2: keep the owner-only mode mkstemp gave the backup
+            shutil.copyfile(config_file, backup)
             print(f"⚠ Invalid Cursor config {config_file} ({e}); saved as {backup}")
             data = {}
     else:

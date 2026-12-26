@@ -3,7 +3,9 @@
 import importlib.util
 import json
 import logging
+import os
 import re
+import sys
 import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -46,6 +48,19 @@ class TestUpdateCursorConfig:
         assert (
             "location" in json.loads(config.read_text(encoding="utf-8"))["mcpServers"]
         )
+
+    @pytest.mark.skipif(sys.platform == "win32", reason="POSIX permission bits")
+    def test_saved_copy_is_owner_only(self, script, capsys):
+        module, config = script
+        config.parent.mkdir()
+        config.write_text("{not json", encoding="utf-8")
+        os.chmod(config, 0o644)
+
+        module.update_cursor_config("py", "/cwd")
+
+        saved = Path(re.search(r"saved as (.+)", capsys.readouterr().out).group(1))
+        assert saved.stat().st_mode & 0o077 == 0
+        saved.unlink()
 
     def test_non_object_config_is_saved_before_replacing(self, script, capsys):
         module, config = script

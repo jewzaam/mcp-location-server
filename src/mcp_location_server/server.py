@@ -44,7 +44,10 @@ class LocationServer:
         Returns:
             Dictionary containing geocoding results
         """
-        self.logger.info("Geocoding request: query='%s', limit=%d", query, limit)
+        self.logger.info(
+            "Geocoding request: query length %d, limit=%d", len(query), limit
+        )
+        self.logger.debug("Geocoding query: %r", query)
 
         try:
             # Validate the request

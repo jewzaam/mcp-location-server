@@ -7,14 +7,13 @@ from __future__ import annotations
 
 import asyncio
 import time
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Self
 
 if TYPE_CHECKING:
     import types
 
 import httpx
 from pydantic import ValidationError
-from typing_extensions import Self
 
 from .models import ElevationData, ElevationRequest, ElevationResponse, ElevationResult
 
